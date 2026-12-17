@@ -256,9 +256,6 @@
 
   <footer>
     <span>© 2026 warmswan.com</span>
-    <span class="view-counter" id="viewWrap" style="display: none;">
-      <span id="viewLabel">Views</span>: <strong id="viewCount">-</strong>
-    </span>
   </footer>
 
   <script>
@@ -331,20 +328,19 @@
       }
     });
 
-    // 访问次数统计（每次打开自动 +1）
-    (async function updateViews() {
-      const wrap = document.getElementById("viewWrap");
-      const countEl = document.getElementById("viewCount");
+    // 访问次数静默统计（counterapi.dev v2，仅在 DevTools 可见，不显示在页面上）
+    (async function trackViews() {
       try {
-        const res = await fetch("https://api.counterapi.dev/v1/warmswan-com/visits/up");
+        const res = await fetch("https://api.counterapi.dev/v2/warmswan-com/visits/up", {
+          method: "GET",
+          cache: "no-store"
+        });
         if (!res.ok) return;
         const data = await res.json();
-        if (typeof data.count === "number") {
-          countEl.textContent = data.count.toLocaleString();
-          wrap.style.display = "inline-flex";
-        }
-      } catch {
-        // 网络异常或被拦截时静默隐藏，不影响页面正常展示
+        // 在 F12 DevTools -> Console 中打印当前累计次数
+        console.log("[warmswan] views:", data?.data?.up_count ?? data?.count ?? data);
+      } catch (err) {
+        // 静默忽略，不影响页面正常展示
       }
     })();
   </script>
