@@ -184,22 +184,6 @@
       font-size: 12px;
       color: #a8a29e;
       text-align: center;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .view-counter {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(255, 255, 255, 0.7);
-      border: 1px solid var(--border);
-      padding: 3px 10px;
-      border-radius: 999px;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
     }
     @media (max-width: 600px) {
       .container { padding: 28px 20px; }
@@ -276,8 +260,7 @@
         emailBtn: "Send Email Inquiry",
         copyBtn: "Copy Email",
         copied: "Copied!",
-        escrowNote: "Third-party escrow service recommended for buyer & seller protection.",
-        viewLabel: "Views"
+        escrowNote: "Third-party escrow service recommended for buyer & seller protection."
       },
       zh: {
         badgeText: "正在出售",
@@ -295,8 +278,7 @@
         emailBtn: "发送邮件询价",
         copyBtn: "复制邮箱",
         copied: "已复制！",
-        escrowNote: "建议使用第三方担保交易，保障买卖双方资金与域名安全。",
-        viewLabel: "累计访问"
+        escrowNote: "建议使用第三方担保交易，保障买卖双方资金与域名安全。"
       }
     };
 
@@ -327,22 +309,10 @@
         prompt("Email:", "hanqiange@gmail.com");
       }
     });
-
-    // 访问次数静默统计（counterapi.dev v2，仅在 DevTools 可见，不显示在页面上）
-    (async function trackViews() {
-      try {
-        const res = await fetch("https://api.counterapi.dev/v2/warmswan-com/visits/up", {
-          method: "GET",
-          cache: "no-store"
-        });
-        if (!res.ok) return;
-        const data = await res.json();
-        // 在 F12 DevTools -> Console 中打印当前累计次数
-        console.log("[warmswan] views:", data?.data?.up_count ?? data?.count ?? data);
-      } catch (err) {
-        // 静默忽略，不影响页面正常展示
-      }
-    })();
   </script>
+
+  <!-- GoatCounter 访问统计（前台不可见，仅后台可见） -->
+  <script data-goatcounter="https://xiaofeng.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
