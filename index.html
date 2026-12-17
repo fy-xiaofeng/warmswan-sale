@@ -184,6 +184,22 @@
       font-size: 12px;
       color: #a8a29e;
       text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .view-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
     }
     @media (max-width: 600px) {
       .container { padding: 28px 20px; }
@@ -238,7 +254,12 @@
     </section>
   </main>
 
-  <footer>© 2026 warmswan.com</footer>
+  <footer>
+    <span>© 2026 warmswan.com</span>
+    <span class="view-counter" id="viewWrap" style="display: none;">
+      <span id="viewLabel">Views</span>: <strong id="viewCount">-</strong>
+    </span>
+  </footer>
 
   <script>
     const copy = {
@@ -258,7 +279,8 @@
         emailBtn: "Send Email Inquiry",
         copyBtn: "Copy Email",
         copied: "Copied!",
-        escrowNote: "Third-party escrow service recommended for buyer & seller protection."
+        escrowNote: "Third-party escrow service recommended for buyer & seller protection.",
+        viewLabel: "Views"
       },
       zh: {
         badgeText: "正在出售",
@@ -276,7 +298,8 @@
         emailBtn: "发送邮件询价",
         copyBtn: "复制邮箱",
         copied: "已复制！",
-        escrowNote: "建议使用第三方担保交易，保障买卖双方资金与域名安全。"
+        escrowNote: "建议使用第三方担保交易，保障买卖双方资金与域名安全。",
+        viewLabel: "累计访问"
       }
     };
 
@@ -307,6 +330,23 @@
         prompt("Email:", "hanqiange@gmail.com");
       }
     });
+
+    // 访问次数统计（每次打开自动 +1）
+    (async function updateViews() {
+      const wrap = document.getElementById("viewWrap");
+      const countEl = document.getElementById("viewCount");
+      try {
+        const res = await fetch("https://api.counterapi.dev/v1/warmswan-com/visits/up");
+        if (!res.ok) return;
+        const data = await res.json();
+        if (typeof data.count === "number") {
+          countEl.textContent = data.count.toLocaleString();
+          wrap.style.display = "inline-flex";
+        }
+      } catch {
+        // 网络异常或被拦截时静默隐藏，不影响页面正常展示
+      }
+    })();
   </script>
 </body>
 </html>
